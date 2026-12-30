@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.nadalbatle.particulas-2",
+  "name": "Partículas 2.0",
+  "version": "1.0.0",
+  "author": "nadalbatle",
+  "license": "MIT",
+  "description": "A screensaver in the spirit of the Amiga demos: 24,000 GPU particles in your theme's accent color trace 24 mathematical figures, with random light and trails",
+  "preview": "preview.png",
+  "kinds": ["overlay"],
+  "entryPoints": { "overlay": "Overlay.qml" }
+}
