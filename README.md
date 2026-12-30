@@ -12,6 +12,30 @@ Everything moves in one vertex shader, so the CPU has next to nothing to do: 2 t
 
 It adapts to the computer: it starts at 60 frames a second, counts the frames that really reach the screen, and lowers the trails, the halos and the frame rate if the machine can't keep up. It also fits any display, from portrait to ultrawide, and both dark and light themes.
 
+## What inspired it
+
+The demos people made for the Commodore Amiga in the late eighties and the nineties: small programs that existed only to show what the machine could do, with a few effects, a lot of mathematics and a logo. Several of their classics are here, redone with particles:
+
+- **Copper bars**, the bands of light the Amiga drew by changing a color as the screen was being scanned. Here they sweep across the figures.
+- **The twister, the tunnel, the dot cube and the moiré circles**, staples of the genre.
+- **The sine scroller**, text riding a wave: that is how the wordmark moves.
+
+The rest comes from mathematics that is beautiful to watch: Hopf's fibration, Klein's bottle, Lissajous curves, Maurer's roses, De Jong's attractor, Gielis's superformula, and the golden angle that arranges the seeds of a sunflower.
+
+The rule was that no figure should imitate a real thing or be drawn beforehand. Each is a formula, and what you see is the shape 24,000 dots leave as they follow it.
+
+## How it is made
+
+- **A formula for each figure.** Given a particle's number and the time, it answers where that particle is. Nothing is stored or simulated from one frame to the next, so the motion is the same at any frame rate.
+- **Threads.** Most figures deal the particles into threads, dozens or hundreds of them, and run them along. The lines, folds and crossings you see come from there.
+- **All on the GPU.** Each particle is a tiny square in a mesh, and the vertex shader places it. The CPU only passes on the time, the colors and the size of the display.
+- **Trails.** Each dot stretches the way it is flying, and up to six echoes redraw the figure as it was a moment ago, the oldest the faintest.
+- **Light.** One of six lights at random for each scene, with halos and star glints around whatever it touches. On dark themes light adds up where paths cross.
+- **The wordmark.** `letters.png` is not a picture of the word but a table: the color of each pixel encodes the point where one particle belongs.
+- **Chance.** One random number, drawn at the start, decides the order of the figures and the effects of each.
+
+The idea and the direction are nadalbatle's; the code was written with [Claude Code](https://claude.com/claude-code).
+
 ## Install as your screensaver (recommended)
 
 This makes it the screensaver Omarchy shows when the computer is idle, and shows it right away:
@@ -48,7 +72,6 @@ None beyond Omarchy itself. It makes no network requests. The plugin runs one co
 ## Changing it
 
 - The figures are in `figure()` in `particles.vert`, one branch each; the distortions are in `bend()` and the lights in `glow()`.
-- `letters.png` holds the point each particle flies to in the wordmark, one pixel per particle.
 - `Screensaver.qml` loads the compiled `.qsb` files, so run `./build-shaders.sh` after editing a shader.
 
 ## Compiled shaders
